@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hp369theory-code.github.io/moneywise-india/sitemap.xml
