@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free finance calculators and easy personal finance guides for India. Calculate SIP returns, loan EMI, FD returns and compound interest.">
+<title>MoneyWise India | Smart Money Decisions</title>
+<style>
+:root{--navy:#10243b;--green:#0e9f6e;--mint:#e8f7f1;--ink:#172334;--muted:#657386;--bg:#f5f8fb;--white:#fff;--line:#e3eaf0;--gold:#f3b544}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{max-width:1120px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:850;font-size:1.25rem;color:var(--navy);letter-spacing:-.5px}.brand span{color:var(--green)}
+nav{display:flex;gap:20px;align-items:center}nav a{color:var(--muted);text-decoration:none;font-size:.94rem;font-weight:600}nav a:hover{color:var(--green)}
+.menu{display:none;border:0;background:none;font-size:1.4rem}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}
+.hero{padding:58px 0 38px;background:linear-gradient(130deg,#10243b,#183e59);color:white}
+.hero-grid{display:grid;grid-template-columns:1.35fr .8fr;gap:35px;align-items:center}
+.eyebrow{color:#9fe5c8;font-weight:750;text-transform:uppercase;letter-spacing:1.4px;font-size:.78rem}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;letter-spacing:-1.6px;margin:12px 0 17px}
+.hero p{color:#d4e2ee;max-width:610px;font-size:1.05rem}
+.btn{display:inline-block;background:var(--green);color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:750;border:0;cursor:pointer}
+.hero-card{background:#ffffff12;border:1px solid #ffffff25;border-radius:18px;padding:22px}
+.hero-card .big{font-size:2rem;font-weight:850;color:#a8f0ce}
+.hero-card p{margin:6px 0}
+.ad-slot{border:1px dashed #cbd5df;background:#fff;border-radius:10px;color:#8b98a7;text-align:center;padding:18px;margin:25px auto;font-size:.83rem;max-width:900px}
+.section{padding:36px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}
+h2{font-size:1.65rem;letter-spacing:-.6px;margin:0 0 5px}.sub{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 4px 14px #10243b05}
+.tool-card{transition:.2s;cursor:pointer}.tool-card:hover{transform:translateY(-3px);border-color:#a7dcca;box-shadow:0 8px 25px #10243b0c}
+.icon{font-size:1.6rem;background:var(--mint);width:48px;height:48px;border-radius:13px;display:grid;place-items:center;margin-bottom:12px}
+.card h3{margin:0 0 7px;font-size:1.05rem}.card p{color:var(--muted);font-size:.92rem;margin:0}
+.calculator{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.calc-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px}
+label{display:block;font-weight:700;font-size:.9rem;margin:15px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #d7e0e8;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+.result{background:var(--mint);border-radius:12px;padding:16px;margin-top:16px}
+.result strong{font-size:1.55rem;color:#087a53;display:block}
+.result-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ccebdd}
+.result-row:last-child{border:0}
+.article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.article{overflow:hidden}.article .tag{display:inline-block;color:#087a53;background:var(--mint);padding:4px 9px;border-radius:99px;font-size:.75rem;font-weight:750;margin-bottom:10px}
+.article h3{font-size:1.1rem;line-height:1.35;margin:4px 0 8px}.article a{color:var(--green);font-weight:700;text-decoration:none;display:inline-block;margin-top:10px}
+.search{max-width:360px;position:relative}.search input{padding-left:40px}.search:before{content:"🔎";position:absolute;left:12px;top:11px}
+footer{background:var(--navy);color:#d7e3ed;padding:34px 0;margin-top:35px}footer a{color:#b9e8d5;text-decoration:none;margin-right:15px}footer p{color:#b9c9d7;font-size:.9rem}
+.notice{font-size:.83rem;color:var(--muted);padding:15px 0}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero-grid{grid-template-columns:1fr}.calculator{grid-template-columns:1fr}.article-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){nav{display:none;position:absolute;top:62px;left:0;right:0;background:white;padding:16px 22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.section-head{align-items:flex-start;flex-direction:column}.grid{gap:10px}.card{padding:15px}.article-grid{grid-template-columns:1fr}.hero{padding-top:38px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <a class="brand" href="#" style="text-decoration:none">MoneyWise <span>India</span></a>
+  <button class="menu" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Open menu">☰</button>
+  <nav>
+   <a href="#calculators">Calculators</a><a href="#learn">Learn</a><a href="#guides">Guides</a><a href="#about">About</a>
+  </nav>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow">Personal finance, simplified</div>
+   <h1>Make your money<br>work smarter.</h1>
+   <p>Understand investing, plan your savings and make better financial decisions—with free calculators and simple guides made for India.</p>
+   <a class="btn" href="#calculators">Explore free calculators →</a>
+  </div>
+  <div class="hero-card">
+   <div class="eyebrow">Start with a goal</div>
+   <p>Investing ₹5,000 monthly for 10 years at an illustrative 12% annual return:</p>
+   <div class="big" id="heroSIP">₹11.6 lakh</div>
+   <p>Returns are estimates, not guaranteed.</p>
+  </div>
+ </div>
+</section>
+<div class="wrap"><div class="ad-slot">Advertisement space — place your approved AdSense code here</div></div>
+
+<section class="section wrap" id="calculators">
+ <div class="section-head"><div><h2>Free financial calculators</h2><p class="sub">Plan your goals with quick estimates.</p></div></div>
+ <div class="grid">
+  <div class="card tool-card" onclick="document.getElementById('sip').scrollIntoView({behavior:'smooth'})"><div class="icon">📈</div><h3>SIP Calculator</h3><p>Estimate mutual fund SIP growth.</p></div>
+  <div class="card tool-card" onclick="document.getElementById('emi').scrollIntoView({behavior:'smooth'})"><div class="icon">🏠</div><h3>Loan EMI Calculator</h3><p>Calculate monthly loan payments.</p></div>
+  <div class="card tool-card" onclick="document.getElementById('compound').scrollIntoView({behavior:'smooth'})"><div class="icon">💹</div><h3>Compound Interest</h3><p>See how money grows over time.</p></div>
+  <div class="card tool-card" onclick="document.getElementById('fd').scrollIntoView({behavior:'smooth'})"><div class="icon">🏦</div><h3>FD Calculator</h3><p>Estimate fixed deposit maturity.</p></div>
+ </div>
+</section>
+
+<section class="section wrap">
+ <div class="section-head"><div><h2>Try the calculators</h2><p class="sub">Change the values to see estimates update.</p></div></div>
+ <div class="calculator">
+  <div class="calc-card" id="sip">
+   <h3>📈 SIP Calculator</h3>
+   <label>Monthly investment (₹)</label><input id="sipP" type="number" min="0" value="5000">
+   <label>Expected annual return (%)</label><input id="sipR" type="number" min="0" max="100" step="0.1" value="12">
+   <label>Investment period (years)</label><input id="sipY" type="number" min="1" max="100" value="10">
+   <div class="result"><strong id="sipTotal">₹11,61,695</strong><span>Estimated future value</span><div class="result-row"><span>Invested</span><b id="sipInvested">₹6,00,000</b></div><div class="result-row"><span>Estimated returns</span><b id="sipGain">₹5,61,695</b></div></div>
+  </div>
+  <div class="calc-card" id="emi">
+   <h3>🏠 Loan EMI Calculator</h3>
+   <label>Loan amount (₹)</label><input id="loanP" type="number" min="0" value="1000000">
+   <label>Annual interest rate (%)</label><input id="loanR" type="number" min="0" step="0.1" value="9">
+   <label>Loan period (years)</label><input id="loanY" type="number" min="1" value="20">
+   <div class="result"><strong id="emiOut">₹8,997</strong><span>Monthly EMI</span><div class="result-row"><span>Total repayment</span><b id="loanTotal">₹21,59,280</b></div><div class="result-row"><span>Total interest</span><b id="loanInterest">₹11,59,280</b></div></div>
+  </div>
+  <div class="calc-card" id="compound">
+   <h3>💹 Compound Interest Calculator</h3>
+   <label>Initial amount (₹)</label><input id="ciP" type="number" min="0" value="100000">
+   <label>Annual interest/return (%)</label><input id="ciR" type="number" min="0" step="0.1" value="10">
+   <label>Time (years)</label><input id="ciY" type="number" min="1" value="10">
+   <label>Compounding frequency</label><select id="ciN"><option value="1">Yearly</option><option value="2">Half-yearly</option><option value="4">Quarterly</option><option value="12" selected>Monthly</option></select>
+   <div class="result"><strong id="ciTotal">₹2,70,704</strong><span>Future value</span><div class="result-row"><span>Initial amount</span><b id="ciInvested">₹1,00,000</b></div><div class="result-row"><span>Growth</span><b id="ciGain">₹1,70,704</b></div></div>
+  </div>
+  <div class="calc-card" id="fd">
+   <h3>🏦 Fixed Deposit Calculator</h3>
+   <label>Deposit amount (₹)</label><input id="fdP" type="number" min="0" value="100000">
+   <label>Annual interest rate (%)</label><input id="fdR" type="number" min="0" step="0.1" value="7">
+   <label>Period (years)</label><input id="fdY" type="number" min="1" value="5">
+   <label>Compounding frequency</label><select id="fdN"><option value="1">Yearly</option><option value="2">Half-yearly</option><option value="4" selected>Quarterly</option><option value="12">Monthly</option></select>
+   <div class="result"><strong id="fdTotal">₹1,41,478</strong><span>Estimated maturity amount</span><div class="result-row"><span>Deposit</span><b id="fdInvested">₹1,00,000</b></div><div class="result-row"><span>Interest earned</span><b id="fdGain">₹41,478</b></div></div>
+  </div>
+ </div>
+ <p class="notice">Calculator results are estimates for educational purposes. Actual returns, taxes, fees, rates and lender terms may differ.</p>
+</section>
+
+<div class="wrap"><div class="ad-slot">Advertisement space — AdSense placement placeholder</div></div>
+
+<section class="section wrap" id="learn">
+ <div class="section-head"><div><h2>Explore money topics</h2><p class="sub">Learn the basics, one topic at a time.</p></div>
+ <div class="search"><input id="search" type="search" placeholder="Search finance topics..." oninput="filterArticles()"></div></div>
+ <div class="article-grid" id="articles">
+  <article class="card article" data-terms="sip mutual funds investing"><span class="tag">Investing</span><h3>What is a SIP and how does it work?</h3><p>A beginner-friendly introduction to investing a fixed amount regularly in mutual funds.</p><a href="#sip">Use SIP calculator →</a></article>
+  <article class="card article" data-terms="emi loan home personal"><span class="tag">Loans</span><h3>Understand EMI before taking a loan</h3><p>Learn how principal, interest rate and tenure affect your monthly payment.</p><a href="#emi">Calculate EMI →</a></article>
+  <article class="card article" data-terms="compound interest savings investing"><span class="tag">Saving</span><h3>The power of compound growth</h3><p>Why time can make a big difference to long-term savings and investments.</p><a href="#compound">Calculate growth →</a></article>
+  <article class="card article" data-terms="fixed deposit fd bank savings"><span class="tag">Banking</span><h3>Fixed deposits explained</h3><p>Understand FD rates, maturity values, tenure and how to compare offers.</p><a href="#fd">Calculate FD →</a></article>
+  <article class="card article" data-terms="budget savings expenses money"><span class="tag">Budgeting</span><h3>A simple monthly budget for beginners</h3><p>Build a budget, track spending and set savings goals that are realistic.</p><a href="#about">Read money basics →</a></article>
+  <article class="card article" data-terms="credit score credit card cibil"><span class="tag">Credit</span><h3>Credit score basics in India</h3><p>What a credit score is, why it matters and habits that can help maintain it.</p><a href="#about">Explore finance guides →</a></article>
+ </div>
+ <p id="noResults" class="sub" style="display:none;padding:15px">No topics found. Try another search.</p>
+</section>
+<section class="section wrap" id="about">
+ <div class="card"><h2>About MoneyWise India</h2><p class="sub">Our goal is to make personal finance easier to understand. We provide educational information and simple planning calculators for Indian readers.</p><p class="notice">MoneyWise India is an educational resource, not a financial adviser. Content is not personalized investment, tax, or legal advice. Please verify information and consult a qualified professional before making financial decisions.</p></div>
+</section>
+</main>
+<footer><div class="wrap"><div class="brand" style="color:white">MoneyWise <span>India</span></div><p>Simple tools and guides to help you make informed financial decisions.</p><a href="#about">About</a><a href="#calculators">Calculators</a><a href="#learn">Articles</a><p>© 2026 MoneyWise India. For educational purposes only.</p></div></footer>
+<script>
+const fmt=n=>'₹'+Math.round(n||0).toLocaleString('en-IN');
+function calcSIP(){let p=+sipP.value||0,r=(+sipR.value||0)/1200,n=(+sipY.value||0)*12;let fv=r===0?p*n:p*((Math.pow(1+r,n)-1)/r)*(1+r);let inv=p*n;sipTotal.textContent=fmt(fv);sipInvested.textContent=fmt(inv);sipGain.textContent=fmt(fv-inv);}
+function calcEMI(){let p=+loanP.value||0,r=(+loanR.value||0)/1200,n=(+loanY.value||0)*12;let emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);let total=emi*n;emiOut.textContent=fmt(emi);loanTotal.textContent=fmt(total);loanInterest.textContent=fmt(total-p);}
+function calcCI(){let p=+ciP.value||0,r=(+ciR.value||0)/100,n=+ciN.value,y=+ciY.value||0;let fv=p*Math.pow(1+r/n,n*y);ciTotal.textContent=fmt(fv);ciInvested.textContent=fmt(p);ciGain.textContent=fmt(fv-p);}
+function calcFD(){let p=+fdP.value||0,r=(+fdR.value||0)/100,n=+fdN.value,y=+fdY.value||0;let fv=p*Math.pow(1+r/n,n*y);fdTotal.textContent=fmt(fv);fdInvested.textContent=fmt(p);fdGain.textContent=fmt(fv-p);}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{calcSIP();calcEMI();calcCI();calcFD()}));
+calcSIP();calcEMI();calcCI();calcFD();
+function filterArticles(){let q=search.value.toLowerCase();let cards=[...document.querySelectorAll('.article')];let shown=0;cards.forEach(c=>{let match=(c.innerText+' '+c.dataset.terms).toLowerCase().includes(q);c.style.display=match?'':'none';if(match)shown++});noResults.style.display=shown?'none':'block'}
+</script>
+</body>
+</html>
